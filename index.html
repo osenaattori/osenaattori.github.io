@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Oskari Hirvonen</title>
+<meta name="description" content="Oskari Hirvonen: endpoint engineer by day, Apple platform security researcher after hours.">
+<meta name="color-scheme" content="light dark">
+
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║  PROFILE DATA: edit this block only. Layout code is further down.  ║
+     ║  Plain text only (no HTML). Save the file and reload the page.     ║
+     ╚══════════════════════════════════════════════════════════════════╝ -->
+<script>
+const PROFILE = {
+  name: "Oskari Hirvonen",
+  tagline: "Day job: keeping a fleet of laptops patched. Night job: reading what the patches fixed.",
+
+  about: [
+    "I'm Oskari, ose for short. By day I'm an IT Support Engineer at Unikie, where I look after the endpoints: Intune, Entra ID, Windows Autopilot, Defender, and the Macs that never fit neatly into any of those. It's the defender's side of the job: enrolment, policy, compliance, and fixing things when they break.",
+    "After hours I work on the other side. I take apart Apple's iOS and macOS builds, diff security updates to see what actually changed, and look for the bugs that are still there. Everything I find goes to Apple first.",
+    "This page is where the write-ups will go once Apple has shipped a fix and I'm allowed to talk about it. Until then, they're listed below as sealed."
+  ],
+
+  // Published write-ups. Add one when a vendor advisory is public:
+  // { date: "YYYY-MM-DD", title: "...", url: "https://...", source: "https://vendor-advisory", cve: "CVE-...." }
+  writeups: [],
+
+  // Sealed reports. ONLY vendor, date reported and status until the vendor discloses.
+  // If the vendor gives a publication date, add unlocks: "YYYY-MM-DD".
+  sealed: [
+    { vendor: "Apple", reported: "2026-11-27", status: "Reported, under review" },
+    { vendor: "Apple", reported: "2026-11-27", status: "Reported, under review" },
+    { vendor: "Apple", reported: "2026-11-19", status: "Reported, under review",
+      note: "Apple has said this may duplicate another researcher's report." }
+  ],
+
+  work: [
+    { when: "2024 –",      what: "IT Support Engineer", where: "Unikie" },
+    { when: "2024",        what: "IT Trainee",          where: "Unikie" },
+    { when: "2021 – 2024", what: "Computer and Information Sciences and Support Services", where: "OSAO" }
+  ],
+
+  toolbox: {
+    "endpoint": ["Intune", "Entra ID", "Windows Autopilot", "Defender", "macOS", "Windows Server", "Linux"],
+    "scripting": ["PowerShell", "Bash", "n8n", "Power Automate"],
+    "research": ["Ghidra", "ipsw", "Xcode", "libimobiledevice"]
+  },
+
+  links: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/oskarih/" },
+    { label: "GitHub",   url: "https://github.com/osenaattori" }
+  ],
+  email: "",   // leave empty to hide
+
+  year: "2026"
+};
+</script>
+<!-- ═════════════════════════ END OF PROFILE DATA ═════════════════════════ -->
+
+<style>
+:root{
+  --bg:#eef3f8; --bg-top:#dfe9f3; --text:#162230; --muted:#526477; --head:#0b5c8e; --link:#0b679d; --under:#2fa596;
+  --rule:#c3d0dd; --bar:#c4d2df; --seal:#8f5300; --mark:#e3ecf4;
+  --moon:#8fa6bd; --moon-glow:rgba(143,166,189,.25); --land:#8ea4ba; --snow:110,140,175; --star:0; --sleigh:#5b7189; --nose:#d33b3b;
+}
+:root[data-theme="dark"]{
+  --bg:#070d16; --bg-top:#0d1a2b; --text:#dbe5ee; --muted:#93a5b7; --head:#8dccf5; --link:#93d3f8; --under:#3fbfae;
+  --rule:#22324a; --bar:#22354b; --seal:#f2c76b; --mark:#0f1b29;
+  --moon:#f3ecd2; --moon-glow:rgba(243,236,210,.35); --land:#5d7896; --snow:215,230,248; --star:1; --sleigh:#c9d7e6; --nose:#ff5a5a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#070d16; --bg-top:#0d1a2b; --text:#dbe5ee; --muted:#93a5b7; --head:#8dccf5; --link:#93d3f8; --under:#3fbfae;
+    --rule:#22324a; --bar:#22354b; --seal:#f2c76b; --mark:#0f1b29;
+    --moon:#f3ecd2; --moon-glow:rgba(243,236,210,.35); --land:#5d7896; --snow:215,230,248; --star:1; --sleigh:#c9d7e6; --nose:#ff5a5a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; color:var(--text); background:var(--bg);
+  background-image:linear-gradient(180deg, var(--bg-top) 0, var(--bg) 70vh);
+  font:15px/1.75 ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;
+  overflow-x:hidden}
+a{color:var(--link); text-decoration:underline; text-decoration-color:var(--under); text-decoration-thickness:1px; text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--head); outline-offset:3px}
+.skip{position:absolute; left:-999px; top:8px; background:var(--bg); padding:4px 8px; z-index:5}
+.skip:focus{left:16px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* ───────── night sky (decorative, behind everything) ───────── */
+.sky{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+#snow{position:absolute; inset:0; width:100%; height:100%}
+.moon{position:absolute; top:28px; right:max(16px, calc((100vw - 860px) / 2 - 220px)); margin:0;
+  color:var(--moon); font-size:14px; line-height:1.15; text-shadow:0 0 18px var(--moon-glow), 0 0 4px var(--moon-glow);
+  pointer-events:auto; cursor:default; user-select:none}
+.land{position:relative; z-index:0; margin:0; color:var(--land); opacity:.55; font-size:12px; line-height:1.1;
+  white-space:pre; overflow:hidden; pointer-events:none}
+.sleigh{position:absolute; top:70px; left:0; margin:0; color:var(--sleigh); font-size:14px; line-height:1.15; white-space:pre;
+  transform:translateX(-120%); visibility:hidden; text-shadow:0 0 8px var(--moon-glow)}
+.sleigh .n{color:var(--nose); text-shadow:0 0 6px var(--nose)}
+.sleigh.fly{visibility:visible; animation:fly 11s linear forwards}
+@keyframes fly{
+  0%  {transform:translate(-110%, 40px) rotate(-3deg)}
+  50% {transform:translate(calc(50vw - 50%), -6px) rotate(0deg)}
+  100%{transform:translate(110vw, 30px) rotate(3deg)}
+}
+.sleigh.still{visibility:visible; transform:none; left:auto; right:24px; top:180px; transition:opacity .6s}
+.ho{position:absolute; top:12px; font-size:12px; color:var(--seal); opacity:0; white-space:nowrap}
+.ho.show{animation:ho 3.2s ease-out forwards}
+@keyframes ho{0%{opacity:0; transform:translateY(6px)} 15%{opacity:1} 80%{opacity:1} 100%{opacity:0; transform:translateY(-10px)}}
+
+/* ───────── page ───────── */
+.wrap{position:relative; z-index:1; max-width:860px; margin:0 auto; padding:44px 16px 28px}
+header{display:flex; gap:18px; align-items:center}
+.mark{margin:0; width:64px; height:64px; flex:none; display:grid; place-items:center; background:var(--mark);
+  border:1px solid var(--rule); color:var(--head); font-size:13px; line-height:1.05}
+h1{margin:0; font-size:1.6rem; line-height:1.2; letter-spacing:.01em}
+nav ul{list-style:none; margin:4px 0 0; padding:0; display:flex; flex-wrap:wrap}
+nav li{font-size:.9rem}
+nav li+li::before{content:"|"; color:var(--rule); margin:0 .7ch}
+nav button{font:inherit; color:var(--link); background:none; border:0; padding:0; cursor:pointer;
+  text-decoration:underline; text-decoration-color:var(--under); text-underline-offset:4px}
+
+.banner{margin:40px 0 0; color:var(--head); line-height:1.02; white-space:pre; overflow:hidden;
+  font-size:min(12px, calc((100vw - 34px) / 40)); text-shadow:0 0 12px color-mix(in srgb, var(--head) 30%, transparent)}
+.caps{margin:0; color:var(--muted); white-space:pre; overflow:hidden; font-size:min(12px, calc((100vw - 34px) / 40)); line-height:1}
+.tag{margin:26px 0 0}
+.prompt{color:var(--muted)}
+.cursor{display:inline-block; width:.6em; height:1.05em; vertical-align:-.18em; margin-left:3px; background:var(--head); animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+h2{display:flex; align-items:center; gap:1ch; white-space:nowrap; overflow:hidden; color:var(--head); font-size:1.3rem; margin:60px 0 16px; letter-spacing:.01em}
+h2::before{content:"❄"; font-size:.85em; color:var(--muted)}
+h2::after{content:"──────────────────────────────────────────────────────────────────────────────────────────────────"; flex:1; min-width:0; overflow:hidden; color:var(--rule); font-weight:400; font-size:.8em}
+
+/* write-up list */
+.list{list-style:none; margin:0; padding:0}
+.list > li{display:grid; grid-template-columns:11ch 1fr; gap:0 2ch; padding:5px 0}
+.date{color:var(--muted); font-variant-numeric:tabular-nums}
+details summary{cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:4px 1.5ch}
+details summary::-webkit-details-marker{display:none}
+.bar{display:inline-block; height:.95em; width:min(46ch,100%); background:var(--bar); vertical-align:-.1em;
+  background-image:repeating-linear-gradient(90deg, transparent 0 1ch, color-mix(in srgb, var(--bg) 22%, transparent) 1ch calc(1ch + 1px))}
+.seal{color:var(--seal); font-size:.85rem; white-space:nowrap}
+.seal::after{content:" ▾"} details[open] .seal::after{content:" ▴"}
+.kv{margin:6px 0 4px; padding:6px 0 6px 2ch; border-left:1px solid var(--rule); display:grid; grid-template-columns:auto 1fr; gap:0 2ch; font-size:.92rem}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.clock{font-variant-numeric:tabular-nums}
+.deny{margin:18px 0 0; color:var(--muted); font-size:.9rem; overflow-wrap:anywhere}
+.deny b{color:var(--seal); font-weight:400}
+
+.about p{margin:0 0 1.1em; max-width:72ch}
+.rows{list-style:none; margin:0; padding:0}
+.rows li{display:grid; grid-template-columns:11ch 1fr; gap:0 2ch; padding:3px 0}
+.rows .k, .rows .at{color:var(--muted)}
+
+footer{margin-top:72px; padding-top:16px; border-top:1px dashed var(--rule); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:.82rem; color:var(--muted)}
+footer ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap}
+footer li+li::before{content:"|"; color:var(--rule); margin:0 .7ch}
+
+@media (max-width:560px){
+  body{font-size:14px}
+  .wrap{padding-top:26px}
+  .list > li, .rows li{grid-template-columns:1fr}
+  .date, .rows .k{font-size:.85rem}
+  h2{margin-top:46px}
+  .moon{font-size:9px; top:14px; opacity:.6}
+  .sleigh{font-size:10px; top:48px}
+  .land{font-size:9px}
+}
+@media (prefers-reduced-motion: reduce){ .cursor{animation:none} }
+</style>
+</head>
+<body>
+<a class="skip" href="#writeups">Skip to write-ups</a>
+
+<!-- decorative night sky: moon, snow, mountains, and someone who only shows up if you ask -->
+<div class="sky" aria-hidden="true">
+  <canvas id="snow"></canvas>
+<pre class="moon" id="moon">      _.-~~~~-._
+   .-'  o    .  '-.
+  /   .    O     o \
+ ;  O    .    .     ;
+ |     o   (_)   .  |
+ ;  .     .     O   ;
+  \   O     o   .  /
+   '-._  .   _.-'
+       ~~~~~~</pre>
+<pre class="sleigh" id="sleigh"><span class="ho" id="ho">ho ho ho!</span>
+   \/      \/      \/            _@_
+  (..)__  (..)__  (.<span class="n">*</span>)__     __/ | \___
+   \ \__\=-\ \__\=-\ \__\===-\ [####]   /
+    /\ /\   /\ /\   /\ /\      `o------o'</pre>
+</div>
+
+<div class="wrap">
+  <header>
+<pre class="mark" aria-hidden="true"> \ | /
+-- * --
+ / | \</pre>
+    <div>
+      <h1 id="name"></h1>
+      <nav aria-label="Sections"><ul>
+        <li><a href="#writeups">Write-ups</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button type="button" id="themeBtn"></button></li>
+      </ul></nav>
+    </div>
+  </header>
+
+<pre class="caps" aria-hidden="true">  .  *  .   ❄   .  *    .   *   ❄  .    *  .  ❄   .   *  .   *</pre>
+<pre class="banner" aria-hidden="true"> ██████╗ ███████╗██╗  ██╗ █████╗ ██████╗ ██╗
+██╔═══██╗██╔════╝██║ ██╔╝██╔══██╗██╔══██╗██║
+██║   ██║███████╗█████╔╝ ███████║██████╔╝██║
+██║   ██║╚════██║██╔═██╗ ██╔══██║██╔══██╗██║
+╚██████╔╝███████║██║  ██╗██║  ██║██║  ██║██║
+ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝
+
+██╗  ██╗██╗██████╗ ██╗   ██╗ ██████╗ ███╗   ██╗███████╗███╗   ██╗
+██║  ██║██║██╔══██╗██║   ██║██╔═══██╗████╗  ██║██╔════╝████╗  ██║
+███████║██║██████╔╝██║   ██║██║   ██║██╔██╗ ██║█████╗  ██╔██╗ ██║
+██╔══██║██║██╔══██╗╚██╗ ██╔╝██║   ██║██║╚██╗██║██╔══╝  ██║╚██╗██║
+██║  ██║██║██║  ██║ ╚████╔╝ ╚██████╔╝██║ ╚████║███████╗██║ ╚████║
+╚═╝  ╚═╝╚═╝╚═╝  ╚═╝  ╚═══╝   ╚═════╝ ╚═╝  ╚═══╝╚══════╝╚═╝  ╚═══╝</pre>
+
+  <p class="tag"><span class="prompt">$ </span><span id="tagline"></span><span class="cursor" aria-hidden="true"></span></p>
+
+  <main>
+    <section id="writeups" aria-labelledby="h-w"><h2 id="h-w">Write-ups</h2></section>
+    <section id="about" class="about" aria-labelledby="h-a"><h2 id="h-a">About</h2></section>
+    <section id="work" aria-labelledby="h-k"><h2 id="h-k">Work</h2></section>
+    <section id="toolbox" aria-labelledby="h-t"><h2 id="h-t">Toolbox</h2></section>
+    <section id="contact" aria-labelledby="h-c"><h2 id="h-c">Contact</h2></section>
+    <noscript><p>This page needs JavaScript to show its content. See <a href="https://www.linkedin.com/in/oskarih/">LinkedIn</a>.</p></noscript>
+  </main>
+
+  <footer><span id="copy"></span><ul id="footLinks"></ul></footer>
+</div>
+<pre class="land" id="land" aria-hidden="true"></pre>
+
+<script>
+(() => {
+  const P = PROFILE, $ = (s) => document.querySelector(s);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const link = (text, url) => { const a = el('a', null, text); a.href = url; a.rel = 'me noopener noreferrer'; return a; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  $('#name').textContent = P.name;
+  if (reduce) $('#tagline').textContent = P.tagline;
+  else { let i = 0; const t = setInterval(() => { $('#tagline').textContent = P.tagline.slice(0, ++i); if (i >= P.tagline.length) clearInterval(t); }, 28); }
+
+  /* theme toggle: no storage, no cookies */
+  const root = document.documentElement, btn = $('#themeBtn');
+  const cur = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const paint = () => { const t = cur(); btn.textContent = t === 'dark' ? 'Light' : 'Dark'; btn.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' theme'); };
+  btn.addEventListener('click', () => { root.dataset.theme = cur() === 'dark' ? 'light' : 'dark'; paint(); });
+  paint();
+
+  /* write-ups: published first, then sealed, newest first */
+  const clocks = [];
+  { const s = $('#writeups'), ul = el('ul', 'list');
+    const pub = [...P.writeups].sort((a, b) => b.date.localeCompare(a.date));
+    pub.forEach(w => { const li = el('li'); li.append(el('span', 'date', w.date)); const d = el('span'); d.append(link(w.title, w.url));
+      if (w.cve) d.append(' ', el('span', 'date', w.cve)); li.append(d); ul.append(li); });
+    const sealed = [...P.sealed].sort((a, b) => b.reported.localeCompare(a.reported));
+    sealed.forEach(r => {
+      const li = el('li'); li.append(el('span', 'date', r.reported));
+      const det = el('details'), sum = el('summary');
+      const bar = el('span', 'bar'); bar.setAttribute('aria-hidden', 'true');
+      sum.append(bar, el('span', 'sr', 'Sealed report to ' + r.vendor + ', reported ' + r.reported + '. Title withheld until vendor disclosure. '), el('span', 'seal', '[sealed · ' + r.vendor + ']'));
+      const dl = el('dl', 'kv');
+      const row = (k, v) => { dl.append(el('dt', null, k)); const dd = el('dd'); typeof v === 'string' ? dd.textContent = v : dd.append(v); dl.append(dd); };
+      row('vendor', r.vendor); row('reported', r.reported); row('status', r.status);
+      if (r.note) row('note', r.note);
+      const c = el('span', 'clock'); clocks.push([c, new Date(r.reported + 'T00:00:00'), 1]); row('in queue', c);
+      if (r.unlocks) { const u = el('span', 'clock'); clocks.push([u, new Date(r.unlocks + 'T00:00:00'), -1]); row('unlocks in', u); }
+      else row('unlocks', 'when the vendor publishes an advisory');
+      det.append(sum, dl); li.append(det); ul.append(li);
+    });
+    s.append(ul);
+    if (!pub.length) s.append(el('p', 'deny', 'Findings will be listed here after vendor disclosure.'));
+    if (sealed.length) { const p = el('p', 'deny'); p.setAttribute('aria-hidden', 'true');
+      p.append('$ cat writeups/* → ', el('b', null, 'Permission denied'), ' (waiting on vendor)'); s.append(p); }
+  }
+
+  P.about.forEach(t => $('#about').append(el('p', null, t)));
+  { const ul = el('ul', 'rows'); P.work.forEach(w => { const li = el('li'); li.append(el('span', 'k', w.when));
+      const d = el('span', null, w.what + ' '); d.append(el('span', 'at', '@ ' + w.where)); li.append(d); ul.append(li); }); $('#work').append(ul); }
+  { const ul = el('ul', 'rows'); for (const [k, v] of Object.entries(P.toolbox)) { const li = el('li'); li.append(el('span', 'k', k), el('span', null, v.join(' · '))); ul.append(li); } $('#toolbox').append(ul); }
+  { const ul = el('ul', 'rows');
+    P.links.forEach(l => { const li = el('li'); li.append(el('span', 'k', l.label.toLowerCase()), link(l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), l.url)); ul.append(li); });
+    if (P.email) { const li = el('li'); li.append(el('span', 'k', 'e-mail'), link(P.email, 'mailto:' + P.email)); ul.append(li); }
+    $('#contact').append(ul);
+    P.links.forEach(l => { const li = el('li'); li.append(link(l.label, l.url)); $('#footLinks').append(li); });
+    $('#copy').textContent = '© ' + P.year + ' ' + P.name + ' · no cookies, no trackers';
+  }
+
+  const fmt = (ms) => { ms = Math.max(0, ms); const s = ms / 1000 | 0; return (s / 86400 | 0) + 'd ' + String(s % 86400 / 3600 | 0).padStart(2, '0') + 'h ' + String(s % 3600 / 60 | 0).padStart(2, '0') + 'm ' + String(s % 60).padStart(2, '0') + 's'; };
+  const tick = () => { const n = Date.now(); clocks.forEach(([node, t, dir]) => node.textContent = fmt(dir > 0 ? n - t : t - n)); };
+  tick(); setInterval(tick, 1000);
+
+  /* ───────── ASCII landscape: mountains + pines, tiled to any width ───────── */
+  const TILE = [
+    "                 /\\                                    /\\                      ",
+    "        /\\      /  \\        *          /\\            /  \\      *            ",
+    "       /  \\    / /\\ \\      /.\\        /  \\    /\\    /    \\    /.\\     /\\   ",
+    "  *   / /\\ \\  /  ..  \\    /._.\\  *   / .. \\  /  \\  / /\\   \\  /._.\\   /  \\  ",
+    " /.\\ /  ..  \\/  .  .  \\  /_.:._\\/.\\ /  .   \\/ .. \\/ .  .   \\/_.:._\\ /    \\ ",
+    "/._.\\    .   \\   .     \\    |  /._.\\ .   .  \\  .  \\    .    \\  |   /  ..  \\",
+    "''|''''''''''''''''''''''''''|''''|''''''''''''''''''''''''''''''|'''''''''''"
+  ];
+  const land = $('#land');
+  const TW = Math.max(...TILE.map(r => r.length));
+  const T = TILE.map((r, i) => r.padEnd(TW, i === TILE.length - 1 ? "'" : ' '));
+  const drawLand = () => { const reps = Math.ceil((innerWidth / 5) / TW) + 1;
+    land.textContent = T.map(r => r.repeat(reps)).join('\n'); };
+  drawLand();
+
+  /* ───────── snow + stars (2D canvas, pauses when hidden) ───────── */
+  const cv = $('#snow'), cx = cv.getContext('2d');
+  const CH = ['*', '·', '+', '❄', '.', '*', '·'];
+  let W, H, flakes = [], stars = [], raf = 0, last = 0;
+  const mk = (any) => { const z = Math.random(); return { x: Math.random() * W, y: any ? Math.random() * H : -10, z,
+    c: CH[Math.random() * CH.length | 0], s: 8 + z * 10, v: 10 + z * 34, w: Math.random() * 6.28, a: .25 + z * .55 }; };
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(110, Math.round(W * H / 13000));
+    while (flakes.length < n) flakes.push(mk(true)); flakes.length = n;
+    stars = Array.from({ length: Math.min(70, Math.round(W / 18)) }, () => ({ x: Math.random() * W, y: Math.random() * H * .45, p: Math.random() * 6.28, c: Math.random() < .2 ? '+' : '.' }));
+    drawLand();
+  };
+  const css = () => { const s = getComputedStyle(root); return { snow: s.getPropertyValue('--snow').trim(), star: +s.getPropertyValue('--star') }; };
+  let C = css();
+  const refresh = () => { C = css(); paint(); if (reduce) draw(performance.now()); };
+  new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
+  function draw(t) {
+    const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+    cx.clearRect(0, 0, W, H);
+    if (C.star) { cx.font = '10px ui-monospace,Menlo,monospace';
+      for (const s of stars) { cx.fillStyle = 'rgba(' + C.snow + ',' + (.25 + .35 * (1 + Math.sin(t / 900 + s.p)) / 2) + ')'; cx.fillText(s.c, s.x, s.y); } }
+    for (const f of flakes) {
+      f.y += f.v * dt; f.w += dt * (.6 + f.z); f.x += Math.sin(f.w) * (6 + f.z * 10) * dt;
+      if (f.y > H + 12) Object.assign(f, mk(false));
+      cx.font = f.s + 'px ui-monospace,Menlo,monospace'; cx.fillStyle = 'rgba(' + C.snow + ',' + f.a + ')'; cx.fillText(f.c, f.x, f.y);
+    }
+    if (!reduce && !document.hidden) raf = requestAnimationFrame(draw);
+  }
+  addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden && !reduce) { last = performance.now(); raf = requestAnimationFrame(draw); } });
+  resize(); draw(performance.now());
+
+  /* ───────── the secret ─────────
+     Someone crosses the moon now and then. Impatient? Type "santa", or click the moon. */
+  const sleigh = $('#sleigh'), ho = $('#ho');
+  let flying = false;
+  const fly = () => {
+    if (flying) return; flying = true;
+    if (reduce) { sleigh.classList.add('still'); ho.classList.add('show'); setTimeout(() => { sleigh.classList.remove('still'); ho.classList.remove('show'); flying = false; }, 4000); return; }
+    sleigh.classList.remove('fly'); void sleigh.offsetWidth; sleigh.classList.add('fly');
+    ho.classList.remove('show'); setTimeout(() => ho.classList.add('show'), 4200);
+  };
+  sleigh.addEventListener('animationend', (e) => { if (e.animationName === 'fly') { sleigh.classList.remove('fly'); ho.classList.remove('show'); flying = false; } });
+  $('#moon').addEventListener('click', fly);
+  let typed = '';
+  addEventListener('keydown', (e) => { if (e.key.length !== 1) return; typed = (typed + e.key.toLowerCase()).slice(-5); if (typed === 'santa') fly(); });
+  if (!reduce) { const later = () => setTimeout(() => { if (!document.hidden) fly(); later(); }, 60000 + Math.random() * 60000); setTimeout(fly, 20000); later(); }
+  console.log('%c  ❄  psst. reading the source? type "santa" on the page.', 'color:#8dccf5');
+})();
+</script>
+</body>
+</html>
